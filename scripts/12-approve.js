@@ -15,7 +15,12 @@ const ledger = new HederaLedger();
 
 async function main() {
   if (!scheduleId) {
-    const { pendingApproval } = await ledger.getWallet();
+    // The mirror node trails consensus by a few seconds, so a request made just now may not show yet.
+    let pendingApproval = null;
+    for (let i = 0; i < 8 && !pendingApproval; i++) {
+      if (i) await new Promise((r) => setTimeout(r, 2500));
+      ({ pendingApproval } = await ledger.getWallet());
+    }
     if (!pendingApproval) throw new Error("no pending approval. usage: npm run agent:approve -- [schedule_id] [--decline]");
     scheduleId = pendingApproval.schedule_id;
     console.log(`Pending approval: ${scheduleId} · ${pendingApproval.amount} TUSD to ${pendingApproval.merchant}`);
