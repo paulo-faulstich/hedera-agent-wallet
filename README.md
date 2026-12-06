@@ -11,6 +11,8 @@ token's keys, a deposit and a merchant refund, all on testnet. Part 2 is the age
 purchase refused by the network while the merchant is frozen, one inside the limits, one above the
 per-request limit that waits for the user's signature, and one from a merchant outside the mandate.
 
+https://github.com/user-attachments/assets/54ef8259-d478-467d-b3ec-c0aaa5264e35
+
 ## The problem
 
 Agents that buy things for people are arriving faster than the controls around them. Today an
