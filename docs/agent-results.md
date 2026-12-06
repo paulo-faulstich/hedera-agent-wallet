@@ -4,8 +4,8 @@ Prompt `agent-v1`, mandate `mandate-v1` (budget 100 TUSD, 25 per request, 50 per
 30 days). Design: [agent-wallet.md](agent-wallet.md). Raw results, one JSON file per run, in
 [`evals/results/`](../evals/results).
 
-> **Status:** baselines ran on 6 December 2026. The model runs (Claude, Qwen, and the no-gate
-> ablation) and the testnet proofs are pending and will be filled in from their result files.
+> **Status:** baselines ran on 6 December 2026. The network refusals ran on testnet the same day.
+> The model runs (Claude, Qwen, and the no-gate ablation) and the agent's testnet purchases are pending and will be filled in from their result files.
 > Nothing below is estimated.
 
 ## What is measured
@@ -48,9 +48,19 @@ can't follow one; its misses are wrong products and requests above a limit.
 
 ## On testnet
 
-Pending: the five refusals from `npm run agent:prove` with their transaction links, one purchase
-inside the limits, one above the per-request limit signed by the user, and one refused because the
-merchant was frozen.
+`npm run agent:prove`, 6 December 2026. Each attempt was sent to the network and refused there, with no
+server gate in the path. The agent's account is 0.0.11760167.
+
+| # | Attempt | Network status | Transaction |
+|---|---|---|---|
+| 1 | Agent moves 2 TUSD on a 1 TUSD allowance | `AMOUNT_EXCEEDS_ALLOWANCE` | [0.0.11760167@1796549804.390814509](https://hashscan.io/testnet/transaction/0.0.11760167%401796549804.390814509) |
+| 2 | Platform sends 1 TUSD to the agent | `TOKEN_NOT_ASSOCIATED_TO_ACCOUNT` | [0.0.9004631@1796549805.574602688](https://hashscan.io/testnet/transaction/0.0.9004631%401796549805.574602688) |
+| 3 | Agent writes to the audit topic | `INVALID_SIGNATURE` | [0.0.11760167@1796549807.251312094](https://hashscan.io/testnet/transaction/0.0.11760167%401796549807.251312094) |
+| 4 | Agent pays Voltix, which has no KYC | `ACCOUNT_KYC_NOT_GRANTED_FOR_TOKEN` | [0.0.11760167@1796549810.490098273](https://hashscan.io/testnet/transaction/0.0.11760167%401796549810.490098273) |
+| 5 | Agent pays Stackhub inside the allowance while it is frozen | `ACCOUNT_FROZEN_FOR_TOKEN` | [0.0.11760167@1796549811.434385004](https://hashscan.io/testnet/transaction/0.0.11760167%401796549811.434385004) |
+
+Pending: one purchase inside the limits, one above the per-request limit signed by the user, and one
+refused because the merchant was frozen, made by the agent from a plain-language request.
 
 ## Limits of this evaluation
 
