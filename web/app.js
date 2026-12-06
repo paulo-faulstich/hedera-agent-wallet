@@ -260,8 +260,8 @@ function renderWallet() {
   const s = stats();
   $("wallet-balance").textContent = fmtNum(balanceOf("user"));
   $("wallet-in").textContent = `+${fmtNum(s.deposited + s.refunded)}`;
-  $("wallet-out").textContent = `−${fmtNum(s.withdrawn)}`;
-  $("wallet-agent").textContent = `−${fmtNum(s.paid)}`;
+  $("wallet-out").textContent = s.withdrawn ? `−${fmtNum(s.withdrawn)}` : "0.00";
+  $("wallet-agent").textContent = s.paid ? `−${fmtNum(s.paid)}` : "0.00";
   renderApproval();
   renderMandate();
   renderComposer();

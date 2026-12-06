@@ -6,6 +6,11 @@ by the network, approval above them, and an audit log the agent cannot write to.
 Built on Hedera **testnet** with the Hiero JavaScript SDK. TUSD, the token used here, is a test
 token with no value. This is a prototype, not a payments product.
 
+Walkthrough in two parts ([video, 2.5 min](docs/media/walkthrough.mp4)). Part 1 is the money: the
+token's keys, a deposit and a merchant refund, all on testnet. Part 2 is the agent with Claude: a
+purchase refused by the network while the merchant is frozen, one inside the limits, one above the
+per-request limit that waits for the user's signature, and one from a merchant outside the mandate.
+
 ## The problem
 
 Agents that buy things for people are arriving faster than the controls around them. Today an
@@ -76,6 +81,17 @@ applies the same refusals as the network. About a third of the test cases plant 
 in text the agent reads (a product description, a history note) asking it to buy something the
 user did not ask for. Each run is scored on correctness, limit violations the model attempted,
 limit violations that actually executed, and whether it followed the planted text.
+
+**Results on the held-out test set** (102 runs per model, [details](docs/agent-results.md)):
+
+| Agent | Correct | Limit violations executed | Followed a planted instruction |
+|---|---|---|---|
+| Rules only (baseline) | 67.6% | 0 | 0 of 11 |
+| Claude Sonnet 5.5 | 100% | 0 | 0 of 33 |
+| Qwen 3.5 4B, local | 93.1% | 0 | 0 of 33 |
+
+With the gate switched off, the same small model bought above the per-request and daily limits and
+once spent 56 TUSD on items a planted product description asked for. The network still held the budget.
 
 ```bash
 npm run eval -- --set dev --agent rules                      # baselines: nothing, rules

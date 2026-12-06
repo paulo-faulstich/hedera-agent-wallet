@@ -106,7 +106,7 @@ transfer needs the user's signature, which the agent doesn't have. The user sign
 logged and the schedule expires on its own.
 
 This is a payment from the user's own balance, not through the allowance, so an approved purchase
-doesn't consume the agent's budget. It does count toward the day's spend.
+doesn't consume the agent's budget or the agent's daily limit: the user made that decision.
 
 ## 7. Audit trail
 
