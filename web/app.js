@@ -208,7 +208,7 @@ function renderHome() {
   const w = state.agent?.wallet;
   if (m?.status === "active" && w) {
     const total = Math.max(m.budget, w.budgetLeft) || 1;
-    $("hero-dial").innerHTML = dial(w.budgetLeft / total, fmtNum(w.budgetLeft), `of ${fmtNum(total)} ${SYM} mandate left`);
+    $("hero-dial").innerHTML = dial(w.budgetLeft / total, fmtNum(w.budgetLeft), `of ${fmtNum(total)} left`);
   } else {
     $("hero-dial").innerHTML = dial(0, "—", "no active mandate");
   }
@@ -318,7 +318,7 @@ function renderMandate() {
   let gauge;
   if (m.status === "active") {
     const total = Math.max(m.budget, w.budgetLeft) || pol.budget;
-    gauge = dial(w.budgetLeft / total, fmtNum(w.budgetLeft), `of ${fmtNum(total)} ${SYM} left`);
+    gauge = dial(w.budgetLeft / total, fmtNum(w.budgetLeft), `of ${fmtNum(total)} left`);
   } else if (m.status === "paused") {
     gauge = dial(m.budget ? m.resumeBudget / m.budget : 0, fmtNum(m.resumeBudget), `${SYM} on hold`);
   } else {
