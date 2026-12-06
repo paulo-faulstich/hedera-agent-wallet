@@ -1,0 +1,36 @@
+{
+  "name": "hedera-agent-wallet",
+  "version": "1.0.0",
+  "description": "Agent wallet with spending mandates on Hedera testnet: a tokenized test dollar (HTS), network-enforced limits, user approval above them and an HCS audit log.",
+  "scripts": {
+    "connect": "node scripts/00-test-connection.js",
+    "create-accounts": "node scripts/01-create-accounts.js",
+    "create-token": "node scripts/02-create-token.js",
+    "add-fee": "node scripts/03-add-custom-fee.js",
+    "onboard": "node scripts/04-onboard.js",
+    "create-topic": "node scripts/05-create-topic.js",
+    "deposit": "node scripts/06-deposit.js",
+    "withdraw": "node scripts/07-withdraw.js",
+    "setup": "npm run create-accounts && npm run create-token && npm run add-fee && npm run onboard && npm run create-topic && npm run deposit -- 250 && npm run agent:create",
+    "merchant": "node scripts/14-merchant-ops.js",
+    "summary": "node scripts/99-summary.js",
+    "web": "node server.js",
+    "test": "node --test",
+    "eval": "node evals/run.js",
+    "agent:create": "node scripts/08-create-agent.js",
+    "agent:prove": "node scripts/09-prove-refusals.js",
+    "agent:mandate": "node scripts/10-mandate.js",
+    "agent:purchase": "node scripts/11-agent-purchase.js",
+    "agent:approve": "node scripts/12-approve.js",
+    "agent:run": "node scripts/13-agent-run.js"
+  },
+  "keywords": ["hedera", "hts", "hcs", "agentic-commerce", "ai-agents", "payments", "tokenization"],
+  "author": "Paulo Faulstich",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@hiero-ledger/sdk": "^2.91.0",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1"
+  }
+}

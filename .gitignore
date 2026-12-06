@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+
+# Editor / tooling
+.claude/
+.vscode/
+.idea/
+*.log
+
+# Private notes (kept locally, not for the public repo)
+CLAUDE.md
+docs/WALKTHROUGH.md
+
+# Agent run traces (user instructions stay local; their sha-256 is on the audit topic)
+agent/traces/
+
+# How the walkthrough video is made: scripts, card texts and the raw recording
+video/
+
+# Pivot notes (local only)
+PIVOT-PLAN.md

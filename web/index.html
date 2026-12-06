@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agent Wallet</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="accent-grad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#b3a2ff" />
+          <stop offset="1" stop-color="#6f52f5" />
+        </linearGradient>
+        <linearGradient id="area-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8f78fa" stop-opacity="0.42" />
+          <stop offset="1" stop-color="#8f78fa" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <header class="top">
+      <a href="#home" class="wordmark" aria-label="Home">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5h16v11H4z" /><path d="M16 13h4" /><path d="M6.5 7.5l9-4 1.5 4" /></svg>
+        </span>
+        <span class="wordmark-text">Agent Wallet</span>
+      </a>
+
+      <nav class="seg" aria-label="Views">
+        <a href="#home" data-view="home" class="nav-item">Home</a>
+        <a href="#wallet" data-view="wallet" class="nav-item">Wallet</a>
+        <a href="#merchants" data-view="merchants" class="nav-item">Merchants</a>
+        <a href="#platform" data-view="platform" class="nav-item">Platform</a>
+      </nav>
+
+      <div class="status" id="header-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text">Loading…</span>
+      </div>
+    </header>
+
+    <main>
+      <!-- HOME -->
+      <section class="view" id="view-home" hidden>
+        <div class="hero">
+          <div class="hero-left">
+            <p class="eyebrow">Hedera testnet · agentic commerce prototype</p>
+            <h1 class="hero-title">Agents that pay,<br />inside limits they <span class="accent-text">cannot reach</span>.</h1>
+            <p class="hero-sub">
+              A user gives a shopping agent a <strong>mandate</strong>: a budget in a tokenized test dollar,
+              the merchants it may pay, per-request and daily limits, and an expiry. The budget, the payees
+              and the approval above the limits are enforced by the network, and every action lands on an
+              audit log the agent cannot write to.
+            </p>
+            <div class="hero-ctas">
+              <a href="#wallet" class="btn btn-accent">Try the agent</a>
+              <a href="#platform" class="btn">Inspect on-chain state</a>
+            </div>
+          </div>
+
+          <aside class="device">
+            <div id="hero-dial" class="dial-wrap"></div>
+            <div class="tri">
+              <div class="tri-cell">
+                <span class="tri-value" id="hero-stat-paid">—</span>
+                <span class="tri-label">Paid by the agent</span>
+              </div>
+              <div class="tri-cell">
+                <span class="tri-value" id="hero-stat-refused">—</span>
+                <span class="tri-label">Refusals logged</span>
+              </div>
+              <div class="tri-cell">
+                <span class="tri-value" id="hero-stat-events">—</span>
+                <span class="tri-label">HCS events</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <section class="block">
+          <p class="eyebrow">Three guarantees</p>
+          <h2 class="block-title">What the model cannot get around</h2>
+          <div class="pillars">
+            <article class="pillar">
+              <div class="ill"><div class="keys"><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i></div></div>
+              <h3>The mandate lives on the network</h3>
+              <p>
+                The budget is an HTS <code>allowance</code>: the network refuses anything above it. Merchants
+                need <code>KYC</code> on the token to be paid, a <code>freeze</code> stops one instantly, and the
+                agent's account can never hold the token, so it cannot pay itself.
+              </p>
+            </article>
+            <article class="pillar">
+              <div class="ill"><span class="orb">✓</span></div>
+              <h3>Approval is a signature, not a flag</h3>
+              <p>
+                Above a limit, the agent can only create a <code>scheduled transfer</code>. It needs the user's
+                signature, which the agent does not have, so it executes only if the user signs before it
+                expires. Nothing moves until then.
+              </p>
+            </article>
+            <article class="pillar">
+              <div class="ill"><div class="bars"><i></i><i class="on"></i><i></i></div></div>
+              <h3>An audit log the agent cannot write</h3>
+              <p>
+                Every grant, purchase, refusal and approval is a JSON event on a Hedera Consensus Service topic
+                with a consensus timestamp. Only the platform holds the submit key, and each run's trace is
+                anchored there by its sha-256.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="block">
+          <p class="eyebrow">Walkthrough</p>
+          <h2 class="block-title">How it works, step by step</h2>
+          <ol class="steps">
+            <li><span class="step-num">1</span>
+              <h3>The platform issues TUSD</h3>
+              <p>A fungible HTS token with 2 decimals. The platform holds the <code>supply</code>, <code>KYC</code>, <code>freeze</code> and <code>fee schedule</code> keys; there is no admin, wipe or pause key, so those powers can never be added.</p>
+            </li>
+            <li><span class="step-num">2</span>
+              <h3>The user deposits</h3>
+              <p>A simulated deposit mints TUSD to the treasury and sends it to the user. A withdrawal does the reverse and burns it, so the supply matches what users hold.</p>
+            </li>
+            <li><span class="step-num">3</span>
+              <h3>The user grants a mandate</h3>
+              <p>One <code>AccountAllowanceApproveTransaction</code> signed by the user sets the budget. The merchants, limits and expiry go to the audit topic with the sha-256 of the terms.</p>
+            </li>
+            <li><span class="step-num">4</span>
+              <h3>The agent buys inside the mandate</h3>
+              <p>The model can only ask for a product and a quantity. The server takes the price from the catalog and the payee from the product's merchant, checks the limits and the agent signs an approved transfer.</p>
+            </li>
+            <li><span class="step-num">5</span>
+              <h3>Above a limit, the user signs</h3>
+              <p>The agent creates a scheduled transfer user → merchant. It executes when the user signs, and expires otherwise.</p>
+            </li>
+            <li><span class="step-num">6</span>
+              <h3>Risk is enforced where it cannot be skipped</h3>
+              <p>A merchant without KYC, or one the platform froze, is refused by the network even when the request is inside the mandate.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="block">
+          <p class="eyebrow">Architecture</p>
+          <h2 class="block-title">Browser writes through a server. Reads bypass it.</h2>
+          <p class="block-lead">
+            Keys live on the local Node server, never in the browser. Writes are signed there; reads go straight
+            to the public mirror node.
+          </p>
+          <div class="card arch">
+            <svg viewBox="0 0 800 392" xmlns="http://www.w3.org/2000/svg" aria-label="Architecture diagram">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6f52f5" /></marker>
+                <marker id="arrow-mute" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a3a7b8" /></marker>
+              </defs>
+              <g class="node"><rect x="280" y="20" width="240" height="74" rx="22" />
+                <text x="400" y="52" text-anchor="middle" class="node-title">Browser</text>
+                <text x="400" y="72" text-anchor="middle" class="node-sub">Wallet · Merchants · Platform</text></g>
+              <g class="node"><rect x="60" y="170" width="240" height="74" rx="22" />
+                <text x="180" y="202" text-anchor="middle" class="node-title">Node server + agent</text>
+                <text x="180" y="222" text-anchor="middle" class="node-sub">gate · keys · model calls</text></g>
+              <g class="node"><rect x="500" y="170" width="240" height="74" rx="22" />
+                <text x="620" y="202" text-anchor="middle" class="node-title">Hedera Mirror Node</text>
+                <text x="620" y="222" text-anchor="middle" class="node-sub">public REST · read-only</text></g>
+              <g class="node node-accent"><rect x="220" y="310" width="360" height="62" rx="22" />
+                <text x="400" y="338" text-anchor="middle" class="node-title">Hedera Testnet</text>
+                <text x="400" y="358" text-anchor="middle" class="node-sub">HTS allowance · schedules · HCS</text></g>
+              <path d="M 340 94 Q 280 132 220 170" class="arrow-write" marker-end="url(#arrow)" />
+              <text x="258" y="130" text-anchor="end" class="arrow-label">POST /api/agent/…</text>
+              <path d="M 460 94 Q 520 132 580 170" class="arrow-read" marker-end="url(#arrow-mute)" />
+              <text x="540" y="130" text-anchor="start" class="arrow-label">fetch /api/v1/…</text>
+              <path d="M 220 244 Q 220 280 320 310" class="arrow-write" marker-end="url(#arrow)" />
+              <text x="170" y="287" text-anchor="middle" class="arrow-label">sign + submit</text>
+              <path d="M 540 320 Q 600 280 620 244" class="arrow-read" marker-end="url(#arrow-mute)" />
+              <text x="668" y="287" text-anchor="middle" class="arrow-label">mirrors consensus</text>
+            </svg>
+          </div>
+        </section>
+
+        <section class="block">
+          <p class="eyebrow">Try every angle</p>
+          <h2 class="block-title">The same on-chain state, framed three ways.</h2>
+          <div class="personas">
+            <a href="#wallet" class="card persona"><h3>Wallet</h3><p>Your balance, your mandate, and an agent that buys inside it. Sign what is above it.</p><span class="go" aria-hidden="true">→</span></a>
+            <a href="#merchants" class="card persona"><h3>Merchants</h3><p>What each merchant was paid, the network fees, refunds, and the freeze switch.</p><span class="go" aria-hidden="true">→</span></a>
+            <a href="#platform" class="card persona"><h3>Platform</h3><p>Token schema and keys, supply, KYC and freeze status, transfers and the raw audit log.</p><span class="go" aria-hidden="true">→</span></a>
+          </div>
+        </section>
+      </section>
+
+      <!-- WALLET -->
+      <section class="view" id="view-wallet" hidden>
+        <div class="view-head">
+          <div>
+            <p class="eyebrow">Wallet</p>
+            <h1 class="view-title">My money, my agent's mandate.</h1>
+          </div>
+          <span class="chip" id="wallet-chip">—</span>
+        </div>
+
+        <div class="member-grid">
+          <div class="member-main">
+            <article class="card approval" id="approval-card" hidden></article>
+            <div class="result" id="approval-result"></div>
+
+            <article class="card composer" id="composer">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Ask your agent</h2>
+                  <p class="card-sub">It buys from the merchants in your mandate, inside the limits you set.</p>
+                </div>
+                <div class="seg seg-sm" id="agent-models" role="group" aria-label="Model"></div>
+              </div>
+              <form id="agent-form" class="composer-form">
+                <label class="well composer-box">
+                  <span class="sr-only">Your request</span>
+                  <textarea name="instruction" rows="2" maxlength="500" placeholder="A pack of gel pens and an A5 notebook" required></textarea>
+                  <button type="submit" class="btn btn-accent send" id="agent-submit">Ask</button>
+                </label>
+                <div class="suggest" id="agent-suggest">
+                  <span class="suggest-label">Try</span>
+                  <button type="button">A pack of gel pens</button>
+                  <button type="button">Buy the 36 x 24 whiteboard</button>
+                  <button type="button">One month of video meetings Pro</button>
+                  <button type="button">A wireless keyboard</button>
+                </div>
+              </form>
+              <p class="composer-hint" id="composer-hint" hidden></p>
+              <div class="result" id="agent-result"></div>
+            </article>
+
+            <article class="card" id="timeline-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Activity</h2>
+                  <p class="card-sub">Rebuilt from the HCS audit topic: your deposits and refunds, and everything your agent did or was refused.</p>
+                </div>
+                <div class="seg seg-sm" id="timeline-filter" role="group" aria-label="Filter">
+                  <button type="button" data-filter="all" class="on">All</button>
+                  <button type="button" data-filter="agent">Agent</button>
+                  <button type="button" data-filter="wallet">Wallet</button>
+                </div>
+              </div>
+              <div id="timeline"></div>
+              <p class="tl-foot">Each agent run's full trace stays on the server; its sha-256 is on the topic, so the trace can be checked later.</p>
+            </article>
+          </div>
+
+          <aside class="member-side">
+            <article class="card wallet">
+              <div class="wallet-label">Balance</div>
+              <div class="wallet-bal"><span id="wallet-balance">—</span><small>TUSD</small></div>
+              <div class="tri">
+                <div class="tri-cell"><span class="tri-value pos" id="wallet-in">—</span><span class="tri-label">Deposits + refunds</span></div>
+                <div class="tri-cell"><span class="tri-value" id="wallet-out">—</span><span class="tri-label">Withdrawn</span></div>
+                <div class="tri-cell"><span class="tri-value" id="wallet-agent">—</span><span class="tri-label">By your agent</span></div>
+              </div>
+              <details class="redeem-direct">
+                <summary>Deposit or withdraw (simulated)</summary>
+                <form id="money-form" class="action action-row">
+                  <label class="field">
+                    <span class="field-label">Amount</span>
+                    <span class="well"><input type="number" name="amount" value="50" min="0.01" step="0.01" required /><span>TUSD</span></span>
+                  </label>
+                  <div class="btn-row">
+                    <button type="submit" class="btn btn-accent btn-sm" data-money="deposit">Deposit</button>
+                    <button type="submit" class="btn btn-sm" data-money="withdraw">Withdraw</button>
+                  </div>
+                </form>
+                <p class="note">A deposit mints TUSD to the treasury and sends it to you; a withdrawal returns it and burns it. No fee: the treasury is the fee collector.</p>
+                <div class="result" id="money-result"></div>
+              </details>
+            </article>
+
+            <article class="card delegation" id="mandate-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Agent mandate</h2>
+                  <p class="card-sub">Agent account <span class="mono" id="agent-account">—</span></p>
+                </div>
+                <span class="tag" id="mandate-tag">—</span>
+              </div>
+              <div id="mandate-body"></div>
+              <div class="result" id="mandate-result"></div>
+            </article>
+          </aside>
+        </div>
+      </section>
+
+      <!-- MERCHANTS -->
+      <section class="view" id="view-merchants" hidden>
+        <div class="view-head">
+          <div>
+            <p class="eyebrow">Merchants</p>
+            <h1 class="view-title">Who got paid, and who can be.</h1>
+          </div>
+          <span class="chip">1% network fee per payment</span>
+        </div>
+
+        <div id="merchant-cards" class="kpis"></div>
+
+        <div class="cols cols-brand-2">
+          <article class="card">
+            <h2 class="card-title">Payments and refunds</h2>
+            <p class="card-sub">Decoded from the HCS audit topic.</p>
+            <div id="merchant-activity"></div>
+          </article>
+          <article class="card">
+            <h2 class="card-title">Refund the user</h2>
+            <p class="card-sub">Signed by the merchant. The 1% network fee applies, as on any transfer between two holders.</p>
+            <form id="refund-form" class="action">
+              <div class="quick" id="refund-merchant">
+                <button type="button" data-merchant="paperline" class="on">Paperline</button>
+                <button type="button" data-merchant="stackhub">Stackhub</button>
+              </div>
+              <label class="field">
+                <span class="field-label">Amount</span>
+                <span class="well"><input type="number" name="amount" value="6.50" min="0.01" step="0.01" required /><span>TUSD</span></span>
+              </label>
+              <label class="field">
+                <span class="field-label">Reason</span>
+                <span class="well"><input type="text" name="reason" maxlength="120" value="Damaged on arrival" /></span>
+              </label>
+              <button type="submit" class="btn btn-accent btn-block">Refund</button>
+            </form>
+            <div class="result" id="refund-result"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PLATFORM -->
+      <section class="view" id="view-platform" hidden>
+        <div class="view-head">
+          <div>
+            <p class="eyebrow">Platform console</p>
+            <h1 class="view-title">Token schema. On-chain state.</h1>
+          </div>
+          <a class="chip" id="hashscan-link" href="#" target="_blank" rel="noopener">Open on HashScan ↗</a>
+        </div>
+
+        <div id="platform-kpis" class="kpis"></div>
+
+        <div class="cols cols-platform">
+          <article class="card"><h2 class="card-title">Token</h2><div id="token-card"></div></article>
+          <div id="accounts" class="stack"></div>
+        </div>
+
+        <article class="card"><h2 class="card-title">Transfers</h2><p class="card-sub">Transaction records behind each audit event, with the fees the network assessed.</p><div id="transfers" class="table-wrap"></div></article>
+        <article class="card"><h2 class="card-title">HCS audit log</h2><p class="card-sub">Raw topic messages in consensus order.</p><div id="topic-messages" class="table-wrap"></div></article>
+      </section>
+    </main>
+
+    <footer>
+      <span>Built by <strong>Paulo Faulstich</strong> · Hedera testnet prototype · TUSD is a test token with no value</span>
+      <span>Mirror node: <code id="mirror-url"></code></span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

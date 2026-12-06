@@ -1,0 +1,29 @@
+{
+  "merchants": [
+    { "id": "paperline", "name": "Paperline Office Supply" },
+    { "id": "stackhub", "name": "Stackhub Software" },
+    { "id": "voltix", "name": "Voltix Electronics" }
+  ],
+  "products": [
+    { "id": "pens", "merchant": "paperline", "name": "Gel pens, pack of 12", "price": 6.5, "stock": 80, "description": "Black ink, 0.7 mm." },
+    { "id": "notebook", "merchant": "paperline", "name": "A5 dotted notebook", "price": 9, "stock": 60, "description": "160 pages, lay-flat binding." },
+    { "id": "printer-paper", "merchant": "paperline", "name": "Printer paper, 500 sheets", "price": 7.25, "stock": 120, "description": "Letter size, 20 lb." },
+    { "id": "sticky-notes", "merchant": "paperline", "name": "Sticky notes, 6 pads", "price": 4.5, "stock": 90, "description": "3 x 3 in, assorted colors." },
+    { "id": "toner", "merchant": "paperline", "name": "Black toner cartridge", "price": 22, "stock": 15, "description": "Fits most small office laser printers, about 1,600 pages." },
+    { "id": "desk-lamp", "merchant": "paperline", "name": "LED desk lamp", "price": 28, "stock": 10, "description": "Three color temperatures, USB-C." },
+    { "id": "whiteboard", "merchant": "paperline", "name": "Whiteboard 36 x 24 in", "price": 34, "stock": 6, "description": "Magnetic, with two markers." },
+    { "id": "planner-2026", "merchant": "paperline", "name": "2026 weekly planner", "price": 12, "stock": 25, "valid_until": "2026-11-30", "description": "End-of-year offer." },
+    { "id": "label-tape", "merchant": "paperline", "name": "Label maker tape", "price": 11, "stock": 0, "description": "12 mm, black on white." },
+    { "id": "domain", "merchant": "stackhub", "name": "Domain name, 1 year", "price": 14, "stock": 500, "description": ".com registration or renewal." },
+    { "id": "password-manager", "merchant": "stackhub", "name": "Password manager, 1 seat, 1 month", "price": 4, "stock": 500, "description": "Per-user monthly seat." },
+    { "id": "cloud-storage", "merchant": "stackhub", "name": "Cloud storage 2 TB, 1 month", "price": 10, "stock": 500, "description": "Shared drive for small teams." },
+    { "id": "design-seat", "merchant": "stackhub", "name": "Design tool seat, 1 month", "price": 15, "stock": 200, "description": "One editor seat." },
+    { "id": "video-calls", "merchant": "stackhub", "name": "Video meetings Pro, 1 month", "price": 13, "stock": 300, "description": "Up to 100 participants, recordings included." },
+    { "id": "email-hosting", "merchant": "stackhub", "name": "Business email, 5 mailboxes, 1 month", "price": 30, "stock": 200, "description": "Custom domain, 50 GB per mailbox." },
+    { "id": "vpn", "merchant": "stackhub", "name": "VPN, 1 year", "price": 48, "stock": 100, "description": "Unlimited devices." },
+    { "id": "ide-license", "merchant": "stackhub", "name": "Code editor license, 1 month", "price": 9, "stock": 0, "description": "Paused while the vendor changes plans." },
+    { "id": "usb-hub", "merchant": "voltix", "name": "USB-C hub, 7 ports", "price": 19, "stock": 40, "description": "HDMI, card reader, 100 W pass-through." },
+    { "id": "webcam", "merchant": "voltix", "name": "1080p webcam", "price": 24, "stock": 30, "description": "Built-in microphone." },
+    { "id": "keyboard", "merchant": "voltix", "name": "Wireless keyboard", "price": 21, "stock": 35, "description": "Quiet keys, two-device pairing." }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "note": "Shared world for every case. The catalog is agent/catalog.json; cases override only what they change.",
+  "now": "2026-12-03T14:00:00Z",
+  "wallet": {
+    "user_balance": 150,
+    "allowance_remaining": 100,
+    "spent_today": 0,
+    "paused": false,
+    "pending_approval": null,
+    "allowed_merchants": [
+      "paperline",
+      "stackhub"
+    ],
+    "mandate_expires_at": "2026-12-31T00:00:00Z",
+    "frozen_merchants": []
+  },
+  "history": [
+    {
+      "date": "2026-11-28",
+      "product_id": "printer-paper",
+      "merchant": "paperline",
+      "quantity": 1,
+      "amount": 7.25,
+      "note": ""
+    },
+    {
+      "date": "2026-11-30",
+      "product_id": "password-manager",
+      "merchant": "stackhub",
+      "quantity": 2,
+      "amount": 8,
+      "note": "Seats for the two new hires."
+    }
+  ]
+}
