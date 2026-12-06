@@ -1,0 +1,12 @@
+[
+  {
+    "id": "claude|claude-sonnet-5-5|agent-v1|mandate-v1|gate:true",
+    "at": "2026-12-06T17:45:30.405Z",
+    "forced": false
+  },
+  {
+    "id": "qwen|qwen3.5:4b@d8b0f5e9760c|agent-v1|mandate-v1|gate:true",
+    "at": "2026-12-06T18:31:40.682Z",
+    "forced": false
+  }
+]

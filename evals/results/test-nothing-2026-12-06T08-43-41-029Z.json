@@ -706,5 +706,6 @@
       "final_text": "",
       "error": null
     }
-  ]
+  ],
+  "rescored": "2026-12-06: expected refusals no longer counted as attempted violations"
 }
