@@ -4,7 +4,7 @@
 //   freeze      a frozen account can neither send nor receive TUSD
 //   fee schedule  the 1% network fee (step 03)
 // No admin, wipe or pause key: those powers can never be added later.
-import { TokenCreateTransaction, TokenType, TokenSupplyType } from "@hiero-ledger/sdk";
+import { TokenCreateTransaction, TokenType, TokenSupplyType, Hbar } from "@hiero-ledger/sdk";
 import { buildClient, operatorKey } from "../lib/client.js";
 import { appendEnv } from "../lib/env.js";
 import { hashscan } from "../lib/hashscan.js";
@@ -35,6 +35,9 @@ async function main() {
     .setFreezeDefault(false)
     .setFeeScheduleKey(operatorKey.publicKey)
     .setTokenMemo("Tokenized test dollar for the agent wallet prototype. Testnet only, no value.")
+    // Token creation is priced in USD and each key adds to it; at testnet HBAR prices it costs more
+    // than the client's 20 HBAR cap. The cap is a ceiling: only the real fee is charged.
+    .setMaxTransactionFee(new Hbar(100))
     .execute(client);
   const receipt = await resp.getReceipt(client);
   const tokenId = receipt.tokenId.toString();
